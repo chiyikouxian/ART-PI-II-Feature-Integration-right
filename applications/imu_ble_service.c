@@ -79,7 +79,7 @@ static int _notify_chr_access(uint16_t conn_handle, uint16_t attr_handle,
             pld.valid_mask  |= (uint16_t)(1u << i);
         }
     }
-    /* ch10: dorsal MPU9250 */
+    /* ch10: dorsal ICM-20948 */
     {
         mpu_channel_data_t d;
         if (mpu_get_channel_data(10, &d) == RT_EOK && d.valid) {

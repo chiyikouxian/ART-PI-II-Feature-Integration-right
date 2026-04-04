@@ -7,20 +7,20 @@
  *
  *          系统架构 (多线程):
  *          ┌─────────────────────────────────────────────────────┐
- *          │  main线程: LED心跳闪烁 + 创建以下子线程               │
+ *          │  main线程: LED心跳闪烁 + 创建以下子线程             │
  *          ├─────────────────────────────────────────────────────┤
- *          │  iic_drv线程:   初始化I2C总线、TCA9548A、OLED显示     │
- *          │  uart_oled线程: 接收UART1数据并显示到OLED屏幕         │
- *          │  mpu6050线程:   10Hz周期采集11路IMU传感器数据          │
- *          │  bat_adc线程:   ADC采集锂电池电压(PC2分压)           │
- *          │  tcp_cli线程:   通过WiFi将传感器数据JSON发送到PC端     │
- *          │                 (由MSH命令 tcp_start/tcp_stop 控制)   │
+ *          │  iic_drv线程:   初始化I2C总线、TCA9548A、OLED显示   │
+ *          │  uart_oled线程: 接收UART1数据并显示到OLED屏幕       │
+ *          │  mpu6050线程:   10Hz周期采集11路IMU传感器数据       │
+ *          │  bat_adc线程:   ADC采集锂电池电压(PC2分压)          │
+ *          │  tcp_cli线程:   通过WiFi将传感器数据JSON发送到PC端  │
+ *          │                 (由MSH命令 tcp_start/tcp_stop 控制) │
  *          └─────────────────────────────────────────────────────┘
  *
  *          硬件连接:
  *          - LED:   PO5 (心跳指示)
  *          - I2C1:  PB8-SCL, PB9-SDA → TCA9548A #1 → 8路MPU6050
- *          - I2C2:  PE1-SCL, PE2-SDA → TCA9548A #2 → 2路MPU6050 + 1路MPU9250 + OLED
+ *          - I2C2:  PE1-SCL, PE2-SDA → TCA9548A #2 → 2路MPU6050 + 1路ICM-20948 + OLED
  *          - UART1: PF13-TX, PF12-RX → 外部串口输入
  *          - ADC1:  PC2 (CH12) → 电阻分压采集锂电池电压
  *          - WiFi:  板载CYW43438模块 → TCP发送传感器数据
@@ -124,7 +124,7 @@ int main(void)
         rt_kprintf("[Main] Failed to create UART_OLED thread\n");
     }
 
-    /* --- 线程3: MPU6050/MPU9250多路传感器数据采集 (常驻运行) --- */
+    /* --- 线程3: MPU6050/ICM-20948多路传感器数据采集 (常驻运行) --- */
     result = rt_thread_init(&mpu6050_thread,
                             "mpu6050",
                             mpu6050_thread_entry,

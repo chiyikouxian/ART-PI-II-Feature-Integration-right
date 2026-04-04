@@ -84,7 +84,7 @@ static void _notify_entry(void *param)
             }
         }
 
-        /* ch10: dorsal MPU9250 (with magnetometer) */
+        /* ch10: dorsal ICM-20948 (with magnetometer) */
         {
             mpu_channel_data_t d;
             if (mpu_get_channel_data(10, &d) == RT_EOK && d.valid) {

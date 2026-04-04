@@ -242,9 +242,9 @@ extern "C" {
         .name = "uart7",                                            \
         .Instance = UART7,                                          \
         .irq_type = UART7_IRQn,                                     \
+        .tx_pin_name = BSP_UART7_TX_PIN,                            \
+        .rx_pin_name = BSP_UART7_RX_PIN,                            \
     }
-/* NOTE: tx_pin_name / rx_pin_name removed — not in stm32_uart_config struct.
- * UART7 GPIO (PM8=RX, PM9=TX, PE9=RTS, PE10=CTS) configured by HAL_UART_MspInit. */
 #endif /* UART7_CONFIG */
 
 #if defined(BSP_UART7_RX_USING_DMA)
