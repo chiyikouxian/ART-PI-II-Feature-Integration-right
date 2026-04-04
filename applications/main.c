@@ -41,6 +41,7 @@
 #include "../UART/uart_oled_thread.h"
 #include "../mpu6050/mpu6050_thread.h"
 #include "adc_battery.h"
+#include "voice_assistant.h"
 
 /* LED心跳指示灯引脚: PO5 */
 #define LED_PIN GET_PIN(O, 5)

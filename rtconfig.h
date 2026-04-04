@@ -234,14 +234,14 @@
 #define RT_LWIP_UDP
 #define RT_LWIP_TCP
 #define RT_LWIP_RAW
-#define RT_MEMP_NUM_NETCONN 8
-#define RT_LWIP_PBUF_NUM 64
+#define RT_MEMP_NUM_NETCONN 4
+#define RT_LWIP_PBUF_NUM 16
 #define RT_LWIP_RAW_PCB_NUM 4
 #define RT_LWIP_UDP_PCB_NUM 4
 #define RT_LWIP_TCP_PCB_NUM 4
-#define RT_LWIP_TCP_SEG_NUM 256
-#define RT_LWIP_TCP_SND_BUF 65535
-#define RT_LWIP_TCP_WND 65535
+#define RT_LWIP_TCP_SEG_NUM 40
+#define RT_LWIP_TCP_SND_BUF 8192
+#define RT_LWIP_TCP_WND 8192
 #define RT_LWIP_TCPTHREAD_PRIORITY 10
 #define RT_LWIP_TCPTHREAD_MBOX_SIZE 8
 #define RT_LWIP_TCPTHREAD_STACKSIZE 2048
@@ -362,6 +362,47 @@
 /* IoT Cloud */
 
 /* end of IoT Cloud */
+#define PKG_USING_NIMBLE
+
+/* Bluetooth Role support */
+
+#define PKG_NIMBLE_ROLE_PERIPHERAL
+#define PKG_NIMBLE_ROLE_CENTRAL
+#define PKG_NIMBLE_ROLE_BROADCASTER
+#define PKG_NIMBLE_ROLE_OBSERVER
+/* end of Bluetooth Role support */
+
+/* Host Stack Configuration */
+
+#define PKG_NIMBLE_HOST
+#define PKG_NIMBLE_HOST_THREAD_STACK_SIZE 1536
+#define PKG_NIMBLE_HOST_THREAD_PRIORITY 8
+/* end of Host Stack Configuration */
+
+/* Controller Configuration */
+
+/* PKG_NIMBLE_CTLR is intentionally disabled:
+ * BT controller runs inside CYW43438 chip.
+ * NimBLE operates as Host-only via external HCI over UART7. */
+/* end of Controller Configuration */
+
+/* Bluetooth Mesh support */
+
+/* end of Bluetooth Mesh support */
+
+/* HCI Transport support */
+
+/* end of HCI Transport support */
+
+/* Device Driver support */
+
+#define NIMBLE_DEBUG_LEVEL_I
+#define NIMBLE_DEBUG_LEVEL 2
+#define PKG_NIMBLE_SAMPLE_DISABLE
+#define PKG_NIMBLE_MAX_CONNECTIONS 1
+#define PKG_NIMBLE_WHITELIST
+#define PKG_NIMBLE_MULTI_ADV_INSTANCES 0
+#define PKG_USING_NIMBLE_V100
 /* end of IoT - internet of things */
 
 /* security packages */
@@ -564,6 +605,9 @@
 #define BSP_USING_UART4
 #define BSP_UART4_RX_BUFSIZE 256
 #define BSP_UART4_TX_BUFSIZE 0
+#define BSP_USING_UART7
+#define BSP_UART7_RX_BUFSIZE 1024
+#define BSP_UART7_TX_BUFSIZE 256
 #define BSP_USING_SDIO
 #define BSP_USING_SDIO1
 #define BSP_USING_SDIO2

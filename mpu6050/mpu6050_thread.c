@@ -25,6 +25,13 @@ typedef struct {
 static mpu_sensor_data_t mpu_data_i2c1[MPU6050_I2C1_COUNT];
 static mpu_sensor_data_t mpu_data_i2c2[MPU6050_I2C2_COUNT];
 
+/* ========== 串口数据记录 ========== */
+
+#define DATA_LOG_HAND_TYPE  "right"
+
+static volatile rt_bool_t data_log_enabled = RT_FALSE;
+static rt_uint32_t data_log_start_tick = 0;
+
 /* ========== TCA9548A通道选择 ========== */
 
 static rt_err_t mpu_tca9548a_select_channel(const char *bus_name, rt_uint8_t channel)
@@ -294,22 +301,49 @@ void mpu6050_thread_entry(void *parameter)
             if (i2c_read_bytes(MPU6050_I2C2_BUS_NAME, MPU9250_ADDR, 0x75,
                                &who_am_i, 1) == RT_EOK)
             {
-                rt_kprintf("  [I2C2-CH%d] Device found! WHO_AM_I=0x%02x\n", ch, who_am_i);
+                rt_kprintf("  [I2C2-CH%d] Device found! WHO_AM_I=0x%02x", ch, who_am_i);
+                if (who_am_i == 0x71)
+                    rt_kprintf(" (MPU9250)\n");
+                else if (who_am_i == 0x70)
+                    rt_kprintf(" (MPU6500 - NO magnetometer!)\n");
+                else if (who_am_i == 0x68)
+                    rt_kprintf(" (MPU6050)\n");
+                else
+                    rt_kprintf(" (unknown)\n");
 
                 if (mpu9250_init_bypass(MPU6050_I2C2_BUS_NAME) == RT_EOK)
                 {
-                    rt_kprintf("  [I2C2-CH%d] MPU9250 bypass mode enabled\n", ch);
+                    rt_kprintf("  [I2C2-CH%d] Bypass mode enabled, scanning AK8963...\n", ch);
 
-                    if (ak8963_init(MPU6050_I2C2_BUS_NAME) == RT_EOK)
+                    /* 尝试读取AK8963的WHO_AM_I来确认磁力计是否存在 */
+                    rt_uint8_t ak_who = 0;
+                    rt_err_t ak_ret = i2c_read_bytes(MPU6050_I2C2_BUS_NAME,
+                                                      AK8963_ADDR, AK8963_WIA,
+                                                      &ak_who, 1);
+                    rt_kprintf("  [I2C2-CH%d] AK8963 scan: ret=%d, WIA=0x%02x (expect 0x48)\n",
+                               ch, ak_ret, ak_who);
+
+                    if (ak_ret == RT_EOK && ak_who == AK8963_WHO_AM_I)
                     {
-                        rt_kprintf("  [I2C2-CH%d] AK8963 magnetometer initialized\n", ch);
-                        mpu_data_i2c2[ch].valid = RT_TRUE;
-                        mpu_data_i2c2[ch].has_mag = RT_TRUE;
-                        i2c2_active_count++;
+                        if (ak8963_init(MPU6050_I2C2_BUS_NAME) == RT_EOK)
+                        {
+                            rt_kprintf("  [I2C2-CH%d] AK8963 magnetometer initialized\n", ch);
+                            mpu_data_i2c2[ch].valid = RT_TRUE;
+                            mpu_data_i2c2[ch].has_mag = RT_TRUE;
+                            i2c2_active_count++;
+                        }
+                        else
+                        {
+                            rt_kprintf("  [I2C2-CH%d] AK8963 init failed, using 6-axis only\n", ch);
+                            mpu_data_i2c2[ch].valid = RT_TRUE;
+                            mpu_data_i2c2[ch].has_mag = RT_FALSE;
+                            i2c2_active_count++;
+                        }
                     }
                     else
                     {
-                        rt_kprintf("  [I2C2-CH%d] AK8963 init failed, using 6-axis only\n", ch);
+                        rt_kprintf("  [I2C2-CH%d] AK8963 not found! Chip is likely MPU6500, not MPU9250\n", ch);
+                        rt_kprintf("  [I2C2-CH%d] Using 6-axis mode (no magnetometer)\n", ch);
                         mpu_data_i2c2[ch].valid = RT_TRUE;
                         mpu_data_i2c2[ch].has_mag = RT_FALSE;
                         i2c2_active_count++;
@@ -317,7 +351,7 @@ void mpu6050_thread_entry(void *parameter)
                 }
                 else
                 {
-                    rt_kprintf("  [I2C2-CH%d] MPU9250 init failed\n", ch);
+                    rt_kprintf("  [I2C2-CH%d] MPU init failed\n", ch);
                 }
             }
             else
@@ -363,7 +397,7 @@ void mpu6050_thread_entry(void *parameter)
     /* ========== 数据采集循环 ========== */
     rt_kprintf("\n========== Starting Data Acquisition ==========\n\n");
 
-    const rt_uint32_t sample_interval = 100;  /* 100ms = 10Hz */
+    const rt_uint32_t sample_interval = 20;  /* 20ms = 50Hz */
 
     while (1)
     {
@@ -419,6 +453,38 @@ void mpu6050_thread_entry(void *parameter)
             i2c2_mutex_release();
         }
 
+        /* 串口数据记录输出 */
+        if (data_log_enabled)
+        {
+            rt_uint32_t ts_ms = (rt_tick_get() - data_log_start_tick) * 1000 / RT_TICK_PER_SECOND;
+            rt_kprintf("[DATA]%u,%s", ts_ms, DATA_LOG_HAND_TYPE);
+
+            /* ch0~ch7: I2C1 MPU6050 (f_0_s1 ~ f_3_s2) */
+            for (int i = 0; i < MPU6050_I2C1_COUNT; i++)
+            {
+                rt_kprintf(",%d,%d,%d,%d,%d,%d",
+                    mpu_data_i2c1[i].accel[0], mpu_data_i2c1[i].accel[1], mpu_data_i2c1[i].accel[2],
+                    mpu_data_i2c1[i].gyro[0], mpu_data_i2c1[i].gyro[1], mpu_data_i2c1[i].gyro[2]);
+            }
+
+            /* ch8~ch9: I2C2 MPU6050 (f_4_s1, f_4_s2) */
+            for (int i = 0; i < MPU6050_I2C2_COUNT - 1; i++)
+            {
+                rt_kprintf(",%d,%d,%d,%d,%d,%d",
+                    mpu_data_i2c2[i].accel[0], mpu_data_i2c2[i].accel[1], mpu_data_i2c2[i].accel[2],
+                    mpu_data_i2c2[i].gyro[0], mpu_data_i2c2[i].gyro[1], mpu_data_i2c2[i].gyro[2]);
+            }
+
+            /* ch10: dorsal (MPU9250/MPU6500, 含mag) */
+            {
+                int d = MPU9250_I2C2_CHANNEL;
+                rt_kprintf(",%d,%d,%d,%d,%d,%d,%d,%d,%d\n",
+                    mpu_data_i2c2[d].accel[0], mpu_data_i2c2[d].accel[1], mpu_data_i2c2[d].accel[2],
+                    mpu_data_i2c2[d].gyro[0], mpu_data_i2c2[d].gyro[1], mpu_data_i2c2[d].gyro[2],
+                    mpu_data_i2c2[d].mag[0], mpu_data_i2c2[d].mag[1], mpu_data_i2c2[d].mag[2]);
+            }
+        }
+
         /* 补偿延迟以维持10Hz采样率 */
         rt_uint32_t elapsed = rt_tick_get() - start_tick;
         if (elapsed < sample_interval)
@@ -472,3 +538,42 @@ rt_err_t mpu_get_channel_data(int ch, mpu_channel_data_t *out)
 
     return RT_EOK;
 }
+
+/* ========== 串口数据记录 MSH 命令 ========== */
+
+static void data_log_print_header(void)
+{
+    static const char *ch_names[] = {
+        "f_0_s1", "f_0_s2", "f_1_s1", "f_1_s2", "f_2_s1",
+        "f_2_s2", "f_3_s1", "f_3_s2", "f_4_s1", "f_4_s2"
+    };
+
+    rt_kprintf("[DATA_HEAD]timestamp_ms,hand_type");
+    for (int i = 0; i < 10; i++)
+    {
+        rt_kprintf(",%s_acc_x,%s_acc_y,%s_acc_z,%s_gyro_x,%s_gyro_y,%s_gyro_z",
+            ch_names[i], ch_names[i], ch_names[i],
+            ch_names[i], ch_names[i], ch_names[i]);
+    }
+    rt_kprintf(",dorsal_acc_x,dorsal_acc_y,dorsal_acc_z");
+    rt_kprintf(",dorsal_gyro_x,dorsal_gyro_y,dorsal_gyro_z");
+    rt_kprintf(",dorsal_mag_x,dorsal_mag_y,dorsal_mag_z\n");
+}
+
+static int data_start(int argc, char **argv)
+{
+    data_log_start_tick = rt_tick_get();
+    data_log_print_header();
+    data_log_enabled = RT_TRUE;
+    rt_kprintf("[DATA_LOG] Started (%s hand, 50Hz)\n", DATA_LOG_HAND_TYPE);
+    return 0;
+}
+MSH_CMD_EXPORT(data_start, Start serial data logging);
+
+static int data_stop(int argc, char **argv)
+{
+    data_log_enabled = RT_FALSE;
+    rt_kprintf("[DATA_LOG] Stopped\n");
+    return 0;
+}
+MSH_CMD_EXPORT(data_stop, Stop serial data logging);
