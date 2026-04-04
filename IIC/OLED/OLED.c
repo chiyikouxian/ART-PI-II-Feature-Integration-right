@@ -27,6 +27,8 @@
 #include "drv_common.h"
 #include "drv_gpio.h"
 #include "OLED.h"
+#include "oled_font_hzk.h"
+#include "utf8_to_gb2312.h"
 #include <string.h>
 #include <math.h>
 #include <stdio.h>
@@ -718,8 +720,28 @@ void OLED_ShowString(int16_t X, int16_t Y, char *String, uint8_t FontSize)
 			}
 			if (FontSize == OLED_8X16)		//给定字体为8*16点阵
 			{
-				/*将字模库OLED_CF16x16的指定数据以16*16的图像格式显示*/
-				OLED_ShowImage(X + XOffset, Y, 16, 16, OLED_CF16x16[pIndex].Data);
+				/*检查是否在内置字模库中找到 (未找到时pIndex指向空字符串终止符)*/
+				if (strcmp(OLED_CF16x16[pIndex].Index, "") != 0)
+				{
+					/*内置字模命中，直接显示*/
+					OLED_ShowImage(X + XOffset, Y, 16, 16, OLED_CF16x16[pIndex].Data);
+				}
+				else
+				{
+					/*内置字模未命中，尝试从TF卡HZK16字库读取*/
+					uint8_t gb[2];
+					uint8_t hzk_buf[32];
+					if (utf8_char_to_gb2312(SingleChar, gb) == 0 &&
+						oled_hzk16_get_char(gb[0] - 0xA0, gb[1] - 0xA0, hzk_buf) == 0)
+					{
+						OLED_ShowImage(X + XOffset, Y, 16, 16, hzk_buf);
+					}
+					else
+					{
+						/*HZK16也未找到，显示默认图形（方框问号）*/
+						OLED_ShowImage(X + XOffset, Y, 16, 16, OLED_CF16x16[pIndex].Data);
+					}
+				}
 				XOffset += 16;
 			}
 			else if (FontSize == OLED_6X8)	//给定字体为6*8点阵

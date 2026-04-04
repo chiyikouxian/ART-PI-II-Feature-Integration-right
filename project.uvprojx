@@ -338,9 +338,9 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>RT_USING_LIBC, __RTTHREAD__, STM32H7S7xx, __CLK_TCK=RT_TICK_PER_SECOND, __STDC_LIMIT_MACROS, USE_HAL_DRIVER, RT_USING_ARMLIBC</Define>
+              <Define>RT_USING_LIBC, USE_HAL_DRIVER, RT_USING_ARMLIBC, __CLK_TCK=RT_TICK_PER_SECOND, __RTTHREAD__, STM32H7S7xx, __STDC_LIMIT_MACROS,RT_USING_I2C,RT_USING_I2C_BITOPS,NDEBUG,BSP_USING_UART7,BSP_UART7_RX_BUFSIZE=1024,BSP_UART7_TX_BUFSIZE=256</Define>
               <Undefine></Undefine>
-              <IncludePath>rt-thread\components\net\sal\include\socket;rt-thread\components\drivers\include;rt-thread\components\libc\posix\io\eventfd;packages\wifi-host-driver-latest\porting\inc\rtos;rt-thread\components\drivers\include;rt-thread\components\libc\compilers\common\extension\fcntl\octal;rt-thread\components\drivers\include;board\CubeMX_Config\Appli\Core\Inc;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\inc;rt-thread\components\net\sal\include\socket\sys_socket;rt-thread\components\drivers\include;libraries\CMSIS\Device\ST\STM32H7RSxx\Include;IIC;rt-thread\components\dfs\dfs_v1\filesystems\devfs;rt-thread\include;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\nvram\COMPONENT_43438\COMPONENT_AW-CU427-P;IIC\OLED;rt-thread\components\libc\posix\ipc;mpu6050;libraries\drivers\include\config;board;rt-thread\components\libc\compilers\common\include;rt-thread\components\fal\inc;rt-thread\components\dfs\dfs_v1\filesystems\romfs;.;rt-thread\components\drivers\wlan;rt-thread\components\net\sal\include\dfs_net;UART;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\bus_protocols;rt-thread\components\net\lwip\port;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\clm\COMPONENT_43438;rt-thread\components\finsh;rt-thread\components\drivers\spi\sfud\inc;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\firmware\COMPONENT_43438;packages\wifi-host-driver-latest\porting\inc\bsp;rt-thread\components\drivers\spi;rt-thread\components\dfs\dfs_v1\include;rt-thread\components\libc\posix\io\poll;rt-thread\components\net\sal\include;applications;rt-thread\components\net\sal\impl;libraries\STM32H7RSxx_HAL_Driver\Inc;libraries\bsp_components;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\include;rt-thread\components\net\netdev\include;libraries\drivers\include;rt-thread\libcpu\arm\common;rt-thread\components\libc\compilers\common\extension;packages\wifi-host-driver-latest\wifi-host-driver;rt-thread\components\net\lwip\lwip-2.1.2\src\include\netif;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\resource_imp;rt-thread\libcpu\arm\cortex-m7;packages\wifi-host-driver-latest\porting\inc\hal;rt-thread\components\dfs\dfs_v1\filesystems\elmfat;rt-thread\components\net\lwip\lwip-2.1.2\src\include;rt-thread\components\drivers\include;rt-thread\components\drivers\include;board\port;rt-thread\components\libc\posix\io\epoll;libraries\CMSIS\Include;libraries\drivers;rt-thread\components\drivers\include;rt-thread\components\drivers\include</IncludePath>
+              <IncludePath>rt-thread\components\net\sal\include\socket;rt-thread\components\dfs\dfs_v1\include;rt-thread\components\libc\compilers\common\include;libraries\STM32H7RSxx_HAL_Driver\Inc;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\inc;rt-thread\components\fal\inc;rt-thread\components\finsh;board\port;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\bus_protocols;rt-thread\components\net\sal\include;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\include;packages\cyw43438_bt;UART;IIC\OLED;rt-thread\components\drivers\include;rt-thread\components\drivers\include;rt-thread\components\dfs\dfs_v1\filesystems\elmfat;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\resource_imp;rt-thread\components\net\sal\impl;rt-thread\components\net\lwip\port;rt-thread\components\net\sal\include\dfs_net;applications;rt-thread\components\drivers\include;rt-thread\components\drivers\include;libraries\drivers;rt-thread\components\drivers\spi;rt-thread\components\dfs\dfs_v1\filesystems\romfs;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src;board\CubeMX_Config\Appli\Core\Inc;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\clm\COMPONENT_43438;libraries\drivers\include\config;libraries\CMSIS\Device\ST\STM32H7RSxx\Include;rt-thread\components\drivers\include;rt-thread\components\net\netdev\include;rt-thread\components\drivers\include;libraries\CMSIS\Include;rt-thread\components\net\lwip\lwip-2.1.2\src\include\netif;rt-thread\components\drivers\include;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\firmware\COMPONENT_43438;rt-thread\components\libc\compilers\common\extension;rt-thread\components\libc\posix\ipc;libraries\bsp_components;rt-thread\components\drivers\include;rt-thread\libcpu\arm\common;rt-thread\components\libc\posix\io\epoll;rt-thread\components\libc\posix\io\eventfd;libraries\drivers\include;rt-thread\components\net\sal\include\socket\sys_socket;IIC;.;rt-thread\libcpu\arm\cortex-m7;rt-thread\components\drivers\wlan;packages\wifi-host-driver-latest\porting\inc\bsp;rt-thread\components\drivers\spi\sfud\inc;rt-thread\components\dfs\dfs_v1\filesystems\devfs;packages\wifi-host-driver-latest\wifi-host-driver;rt-thread\components\net\lwip\lwip-2.1.2\src\include;rt-thread\components\libc\posix\io\poll;packages\wifi-host-driver-latest\porting\inc\rtos;packages\wifi-host-driver-latest\porting\inc\hal;mpu6050;rt-thread\include;packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\nvram\COMPONENT_43438\COMPONENT_AW-CU427-P;rt-thread\components\libc\compilers\common\extension\fcntl\octal;board;.\applications;.\packages\NimBLE-v1.0.0\nimble\include;.\packages\NimBLE-v1.0.0\nimble\host\include;.\packages\NimBLE-v1.0.0\nimble\host\services\gap\include;.\packages\NimBLE-v1.0.0\nimble\host\services\gatt\include;.\packages\NimBLE-v1.0.0\porting\nimble\include;.\packages\NimBLE-v1.0.0\porting\npl\rtthread\include;.\packages\NimBLE-v1.0.0\nimble\host\store\ram\include</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -385,9 +385,9 @@
           <GroupName>Applications</GroupName>
           <Files>
             <File>
-              <FileName>adc_battery.c</FileName>
+              <FileName>ai_cloud_service.c</FileName>
               <FileType>1</FileType>
-              <FilePath>applications\adc_battery.c</FilePath>
+              <FilePath>applications\ai_cloud_service.c</FilePath>
             </File>
             <File>
               <FileName>tcp_client.c</FileName>
@@ -395,9 +395,64 @@
               <FilePath>applications\tcp_client.c</FilePath>
             </File>
             <File>
+              <FileName>drv_sai_inmp441.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>applications\drv_sai_inmp441.c</FilePath>
+            </File>
+            <File>
+              <FileName>web_client.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>applications\web_client.c</FilePath>
+            </File>
+            <File>
+              <FileName>audio_process.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>applications\audio_process.c</FilePath>
+            </File>
+            <File>
+              <FileName>voice_assistant.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>applications\voice_assistant.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_app.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>applications\ble_app.c</FilePath>
+            </File>
+            <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>applications\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>adc_battery.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>applications\adc_battery.c</FilePath>
+            </File>
+            <File>
+              <FileName>audio_capture_inmp441.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>applications\audio_capture_inmp441.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu_ble_service.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\applications\imu_ble_service.c</FilePath>
+            </File>
+            <File>
+              <FileName>imu_notify_thread.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\applications\imu_notify_thread.c</FilePath>
+            </File>
+            <File>
+              <FileName>nimble_hci_adapter.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\applications\nimble_hci_adapter.c</FilePath>
+            </File>
+            <File>
+              <FileName>hal_timer_rtthread.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\applications\hal_timer_rtthread.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -443,6 +498,16 @@
               <FileName>cwchar.c</FileName>
               <FileType>1</FileType>
               <FilePath>rt-thread\components\libc\compilers\common\cwchar.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>cyw43438_bt</GroupName>
+          <Files>
+            <File>
+              <FileName>cyw43438_bt.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\cyw43438_bt\cyw43438_bt.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -2368,24 +2433,24 @@
           <GroupName>Fal</GroupName>
           <Files>
             <File>
-              <FileName>fal_flash.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>rt-thread\components\fal\src\fal_flash.c</FilePath>
-            </File>
-            <File>
-              <FileName>fal_rtt.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>rt-thread\components\fal\src\fal_rtt.c</FilePath>
-            </File>
-            <File>
               <FileName>fal_partition.c</FileName>
               <FileType>1</FileType>
               <FilePath>rt-thread\components\fal\src\fal_partition.c</FilePath>
             </File>
             <File>
+              <FileName>fal_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>rt-thread\components\fal\src\fal_flash.c</FilePath>
+            </File>
+            <File>
               <FileName>fal.c</FileName>
               <FileType>1</FileType>
               <FilePath>rt-thread\components\fal\src\fal.c</FilePath>
+            </File>
+            <File>
+              <FileName>fal_rtt.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>rt-thread\components\fal\src\fal_rtt.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -2448,9 +2513,9 @@
               <FilePath>rt-thread\components\finsh\msh_file.c</FilePath>
             </File>
             <File>
-              <FileName>shell.c</FileName>
+              <FileName>cmd.c</FileName>
               <FileType>1</FileType>
-              <FilePath>rt-thread\components\finsh\shell.c</FilePath>
+              <FilePath>rt-thread\components\finsh\cmd.c</FilePath>
             </File>
             <File>
               <FileName>msh_parse.c</FileName>
@@ -2463,9 +2528,9 @@
               <FilePath>rt-thread\components\finsh\msh.c</FilePath>
             </File>
             <File>
-              <FileName>cmd.c</FileName>
+              <FileName>shell.c</FileName>
               <FileType>1</FileType>
-              <FilePath>rt-thread\components\finsh\cmd.c</FilePath>
+              <FilePath>rt-thread\components\finsh\shell.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -2473,9 +2538,9 @@
           <GroupName>IIC</GroupName>
           <Files>
             <File>
-              <FileName>OLED_Data.c</FileName>
+              <FileName>oled_font_hzk.c</FileName>
               <FileType>1</FileType>
-              <FilePath>IIC\OLED\OLED_Data.c</FilePath>
+              <FilePath>IIC\OLED\oled_font_hzk.c</FilePath>
             </File>
             <File>
               <FileName>iic_thread.c</FileName>
@@ -2483,19 +2548,29 @@
               <FilePath>IIC\iic_thread.c</FilePath>
             </File>
             <File>
+              <FileName>utf8_to_gb2312.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>IIC\OLED\utf8_to_gb2312.c</FilePath>
+            </File>
+            <File>
+              <FileName>OLED_Data.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>IIC\OLED\OLED_Data.c</FilePath>
+            </File>
+            <File>
               <FileName>tca9548a.c</FileName>
               <FileType>1</FileType>
               <FilePath>IIC\tca9548a.c</FilePath>
             </File>
             <File>
-              <FileName>i2c2_mutex.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>IIC\i2c2_mutex.c</FilePath>
-            </File>
-            <File>
               <FileName>OLED.c</FileName>
               <FileType>1</FileType>
               <FilePath>IIC\OLED\OLED.c</FilePath>
+            </File>
+            <File>
+              <FileName>i2c2_mutex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>IIC\i2c2_mutex.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -3588,14 +3663,14 @@
           <GroupName>MPU6050</GroupName>
           <Files>
             <File>
-              <FileName>mpu6050.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>mpu6050\mpu6050.c</FilePath>
-            </File>
-            <File>
               <FileName>mpu6050_thread.c</FileName>
               <FileType>1</FileType>
               <FilePath>mpu6050\mpu6050_thread.c</FilePath>
+            </File>
+            <File>
+              <FileName>mpu6050.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>mpu6050\mpu6050.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -3668,29 +3743,14 @@
           <GroupName>STM32_HAL</GroupName>
           <Files>
             <File>
-              <FileName>stm32h7rsxx_hal_dma_ex.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_dma_ex.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_cortex.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_cortex.c</FilePath>
-            </File>
-            <File>
-              <FileName>system_stm32h7rsxx.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\CMSIS\Device\ST\STM32H7RSxx\Source\Templates\system_stm32h7rsxx.c</FilePath>
-            </File>
-            <File>
               <FileName>stm32h7rsxx_hal_adc_ex.c</FileName>
               <FileType>1</FileType>
               <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_adc_ex.c</FilePath>
             </File>
             <File>
-              <FileName>stm32h7rsxx_ll_sdmmc.c</FileName>
+              <FileName>stm32h7rsxx_hal_uart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_ll_sdmmc.c</FilePath>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_uart.c</FilePath>
             </File>
             <File>
               <FileName>stm32h7rsxx_hal_sram.c</FileName>
@@ -3698,29 +3758,9 @@
               <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_sram.c</FilePath>
             </File>
             <File>
-              <FileName>stm32h7rsxx_hal_rcc.c</FileName>
+              <FileName>stm32h7rsxx_hal_dma.c</FileName>
               <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_rcc.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_cryp_ex.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_cryp_ex.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_cec.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_cec.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_pwr_ex.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_pwr_ex.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_spi.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_spi.c</FilePath>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_dma.c</FilePath>
             </File>
             <File>
               <FileName>stm32h7rsxx_hal_sd.c</FileName>
@@ -3728,29 +3768,14 @@
               <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_sd.c</FilePath>
             </File>
             <File>
-              <FileName>stm32h7rsxx_hal_cryp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_cryp.c</FilePath>
+              <FileName>startup_stm32h7r7xx.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>libraries\CMSIS\Device\ST\STM32H7RSxx\Source\Templates\arm\startup_stm32h7r7xx.s</FilePath>
             </File>
             <File>
-              <FileName>stm32h7rsxx_hal_crc.c</FileName>
+              <FileName>stm32h7rsxx_hal_cryp_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_crc.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_xspi.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_xspi.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_usart.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_usart.c</FilePath>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_cryp_ex.c</FilePath>
             </File>
             <File>
               <FileName>stm32h7rsxx_hal_crc_ex.c</FileName>
@@ -3758,14 +3783,24 @@
               <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_crc_ex.c</FilePath>
             </File>
             <File>
-              <FileName>startup_stm32h7r7xx.s</FileName>
-              <FileType>2</FileType>
-              <FilePath>libraries\CMSIS\Device\ST\STM32H7RSxx\Source\Templates\arm\startup_stm32h7r7xx.s</FilePath>
+              <FileName>stm32h7rsxx_hal_crc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_crc.c</FilePath>
             </File>
             <File>
-              <FileName>stm32h7rsxx_hal_rcc_ex.c</FileName>
+              <FileName>stm32h7rsxx_hal_pwr_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_rcc_ex.c</FilePath>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_pwr_ex.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_dma_ex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_dma_ex.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_rng.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_rng.c</FilePath>
             </File>
             <File>
               <FileName>stm32h7rsxx_hal_flash.c</FileName>
@@ -3778,29 +3813,14 @@
               <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_pwr.c</FilePath>
             </File>
             <File>
-              <FileName>stm32h7rsxx_hal_adc.c</FileName>
+              <FileName>stm32h7rsxx_hal_rcc_ex.c</FileName>
               <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_adc.c</FilePath>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_rcc_ex.c</FilePath>
             </File>
             <File>
-              <FileName>stm32h7rsxx_hal_uart.c</FileName>
+              <FileName>stm32h7rsxx_hal_cec.c</FileName>
               <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_uart.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_rng.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_rng.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_dma.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_dma.c</FilePath>
-            </File>
-            <File>
-              <FileName>stm32h7rsxx_hal_gpio.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_gpio.c</FilePath>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_cec.c</FilePath>
             </File>
             <File>
               <FileName>stm32h7rsxx_hal_uart_ex.c</FileName>
@@ -3808,9 +3828,74 @@
               <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_uart_ex.c</FilePath>
             </File>
             <File>
+              <FileName>stm32h7rsxx_hal_gpio.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_gpio.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_usart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_usart.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_xspi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_xspi.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_cortex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_cortex.c</FilePath>
+            </File>
+            <File>
+              <FileName>system_stm32h7rsxx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\CMSIS\Device\ST\STM32H7RSxx\Source\Templates\system_stm32h7rsxx.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_rcc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_rcc.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_adc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_adc.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_ll_sdmmc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_ll_sdmmc.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_spi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_spi.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_cryp.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_cryp.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal.c</FilePath>
+            </File>
+            <File>
               <FileName>stm32h7rsxx_hal_flash_ex.c</FileName>
               <FileType>1</FileType>
               <FilePath>libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_flash_ex.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_sai.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_sai.c</FilePath>
+            </File>
+            <File>
+              <FileName>stm32h7rsxx_hal_sai_ex.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\libraries\STM32H7RSxx_HAL_Driver\Src\stm32h7rsxx_hal_sai_ex.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -3828,19 +3913,29 @@
           <GroupName>whd</GroupName>
           <Files>
             <File>
-              <FileName>whd_proto.c</FileName>
+              <FileName>whd_buffer_api.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_proto.c</FilePath>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_buffer_api.c</FilePath>
             </File>
             <File>
-              <FileName>whd_network_if.c</FileName>
+              <FileName>whd_thread.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_network_if.c</FilePath>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_thread.c</FilePath>
             </File>
             <File>
-              <FileName>whd_events.c</FileName>
+              <FileName>cybsp.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_events.c</FilePath>
+              <FilePath>packages\wifi-host-driver-latest\porting\src\bsp\cybsp.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_commonring.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_commonring.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_management.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_management.c</FilePath>
             </File>
             <File>
               <FileName>cy_network_buffer.c</FileName>
@@ -3848,19 +3943,24 @@
               <FilePath>packages\wifi-host-driver-latest\porting\src\bsp\cy_network_buffer.c</FilePath>
             </File>
             <File>
-              <FileName>whd_clm.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_clm.c</FilePath>
-            </File>
-            <File>
               <FileName>whd_wifi_p2p.c</FileName>
               <FileType>1</FileType>
               <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_wifi_p2p.c</FilePath>
             </File>
             <File>
-              <FileName>whd_bus.c</FileName>
+              <FileName>whd_clm.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\bus_protocols\whd_bus.c</FilePath>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_clm.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_debug.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_debug.c</FilePath>
+            </File>
+            <File>
+              <FileName>download.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\porting\src\resources\download.c</FilePath>
             </File>
             <File>
               <FileName>whd_resources.c</FileName>
@@ -3868,19 +3968,19 @@
               <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\resource_imp\whd_resources.c</FilePath>
             </File>
             <File>
-              <FileName>whd_chip.c</FileName>
+              <FileName>whd_bus_sdio_protocol.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_chip.c</FilePath>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\bus_protocols\whd_bus_sdio_protocol.c</FilePath>
             </File>
             <File>
-              <FileName>whd_sdpcm.c</FileName>
+              <FileName>whd_bus.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_sdpcm.c</FilePath>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\bus_protocols\whd_bus.c</FilePath>
             </File>
             <File>
-              <FileName>whd_ring.c</FileName>
+              <FileName>whd_wifi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_ring.c</FilePath>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_wifi.c</FilePath>
             </File>
             <File>
               <FileName>cyhal_sdio.c</FileName>
@@ -3888,14 +3988,94 @@
               <FilePath>packages\wifi-host-driver-latest\porting\src\hal\cyhal_sdio.c</FilePath>
             </File>
             <File>
+              <FileName>whd_bus_common.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\bus_protocols\whd_bus_common.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_msgbuf_txrx.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_msgbuf_txrx.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_events.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_events.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_ring.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_ring.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_resource_if.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_resource_if.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_chip_constants.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_chip_constants.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_rtos.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\porting\src\rtos\whd_rtos.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_utils.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_utils.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_chip.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_chip.c</FilePath>
+            </File>
+            <File>
+              <FileName>43438A1_bin.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\firmware\COMPONENT_43438\43438A1_bin.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_proto.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_proto.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_sdpcm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_sdpcm.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_network_if.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_network_if.c</FilePath>
+            </File>
+            <File>
+              <FileName>resources.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\porting\src\resources\resources.c</FilePath>
+            </File>
+            <File>
               <FileName>whd_flowring.c</FileName>
               <FileType>1</FileType>
               <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_flowring.c</FilePath>
             </File>
             <File>
-              <FileName>whd_commonring.c</FileName>
+              <FileName>whd_wlan.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_commonring.c</FilePath>
+              <FilePath>packages\wifi-host-driver-latest\porting\src\wlan\whd_wlan.c</FilePath>
+            </File>
+            <File>
+              <FileName>43438A1_clm_blob.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\clm\COMPONENT_43438\43438A1_clm_blob.c</FilePath>
+            </File>
+            <File>
+              <FileName>whd_cdc_bdc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_cdc_bdc.c</FilePath>
             </File>
             <File>
               <FileName>whd_wifi_api.c</FileName>
@@ -3908,109 +4088,319 @@
               <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_ap.c</FilePath>
             </File>
             <File>
-              <FileName>download.c</FileName>
+              <FileName>cyhal_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\porting\src\resources\download.c</FilePath>
-            </File>
-            <File>
-              <FileName>whd_resource_if.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_resource_if.c</FilePath>
-            </File>
-            <File>
-              <FileName>whd_wifi.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_wifi.c</FilePath>
-            </File>
-            <File>
-              <FileName>whd_chip_constants.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_chip_constants.c</FilePath>
-            </File>
-            <File>
-              <FileName>whd_utils.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_utils.c</FilePath>
-            </File>
-            <File>
-              <FileName>43438A1_clm_blob.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\clm\COMPONENT_43438\43438A1_clm_blob.c</FilePath>
+              <FilePath>packages\wifi-host-driver-latest\porting\src\hal\cyhal_gpio.c</FilePath>
             </File>
             <File>
               <FileName>whd_logging.c</FileName>
               <FileType>1</FileType>
               <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_logging.c</FilePath>
             </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>NimBLE/Host</GroupName>
+          <Files>
             <File>
-              <FileName>whd_msgbuf_txrx.c</FileName>
+              <FileName>ble_att.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_msgbuf_txrx.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_att.c</FilePath>
             </File>
             <File>
-              <FileName>whd_bus_sdio_protocol.c</FileName>
+              <FileName>ble_att_clt.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\bus_protocols\whd_bus_sdio_protocol.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_att_clt.c</FilePath>
             </File>
             <File>
-              <FileName>whd_rtos.c</FileName>
+              <FileName>ble_att_cmd.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\porting\src\rtos\whd_rtos.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_att_cmd.c</FilePath>
             </File>
             <File>
-              <FileName>whd_buffer_api.c</FileName>
+              <FileName>ble_att_svr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_buffer_api.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_att_svr.c</FilePath>
             </File>
             <File>
-              <FileName>resources.c</FileName>
+              <FileName>ble_eddystone.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\porting\src\resources\resources.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_eddystone.c</FilePath>
             </File>
             <File>
-              <FileName>whd_debug.c</FileName>
+              <FileName>ble_gap.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_debug.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_gap.c</FilePath>
             </File>
             <File>
-              <FileName>cybsp.c</FileName>
+              <FileName>ble_gattc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\porting\src\bsp\cybsp.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_gattc.c</FilePath>
             </File>
             <File>
-              <FileName>cyhal_gpio.c</FileName>
+              <FileName>ble_gatts.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\porting\src\hal\cyhal_gpio.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_gatts.c</FilePath>
             </File>
             <File>
-              <FileName>whd_bus_common.c</FileName>
+              <FileName>ble_gatts_lcl.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\bus_protocols\whd_bus_common.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_gatts_lcl.c</FilePath>
             </File>
             <File>
-              <FileName>whd_thread.c</FileName>
+              <FileName>ble_hs.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_thread.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs.c</FilePath>
             </File>
             <File>
-              <FileName>whd_wlan.c</FileName>
+              <FileName>ble_hs_adv.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\porting\src\wlan\whd_wlan.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_adv.c</FilePath>
             </File>
             <File>
-              <FileName>whd_management.c</FileName>
+              <FileName>ble_hs_atomic.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_management.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_atomic.c</FilePath>
             </File>
             <File>
-              <FileName>whd_cdc_bdc.c</FileName>
+              <FileName>ble_hs_cfg.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\src\whd_cdc_bdc.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_cfg.c</FilePath>
             </File>
             <File>
-              <FileName>43438A1_bin.c</FileName>
+              <FileName>ble_hs_conn.c</FileName>
               <FileType>1</FileType>
-              <FilePath>packages\wifi-host-driver-latest\wifi-host-driver\WiFi_Host_Driver\resources\firmware\COMPONENT_43438\43438A1_bin.c</FilePath>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_conn.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_dbg.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_dbg.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_flow.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_flow.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_hci.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_hci.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_hci_cmd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_hci_cmd.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_hci_evt.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_hci_evt.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_hci_util.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_hci_util.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_id.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_id.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_log.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_log.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_mbuf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_mbuf.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_misc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_misc.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_mqueue.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_mqueue.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_pvcy.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_pvcy.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_shutdown.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_shutdown.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_startup.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_startup.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_hs_stop.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_hs_stop.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_ibeacon.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_ibeacon.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_l2cap.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_l2cap.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_l2cap_coc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_l2cap_coc.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_l2cap_sig.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_l2cap_sig.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_l2cap_sig_cmd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_l2cap_sig_cmd.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_monitor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_monitor.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_sm.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_sm.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_sm_alg.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_sm_alg.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_sm_cmd.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_sm_cmd.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_sm_lgcy.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_sm_lgcy.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_sm_sc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_sm_sc.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_store.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_store.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_store_util.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_store_util.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_uuid.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\src\ble_uuid.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_store_ram.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\store\ram\src\ble_store_ram.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>NimBLE/Services</GroupName>
+          <Files>
+            <File>
+              <FileName>ble_svc_gap.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\services\gap\src\ble_svc_gap.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_svc_gatt.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\host\services\gatt\src\ble_svc_gatt.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>NimBLE/Port</GroupName>
+          <Files>
+            <File>
+              <FileName>endian.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\nimble\src\endian.c</FilePath>
+            </File>
+            <File>
+              <FileName>mem.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\nimble\src\mem.c</FilePath>
+            </File>
+            <File>
+              <FileName>nimble_port.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\nimble\src\nimble_port.c</FilePath>
+            </File>
+            <File>
+              <FileName>os_cputime.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\nimble\src\os_cputime.c</FilePath>
+            </File>
+            <File>
+              <FileName>os_cputime_pwr2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\nimble\src\os_cputime_pwr2.c</FilePath>
+            </File>
+            <File>
+              <FileName>os_mbuf.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\nimble\src\os_mbuf.c</FilePath>
+            </File>
+            <File>
+              <FileName>os_mempool.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\nimble\src\os_mempool.c</FilePath>
+            </File>
+            <File>
+              <FileName>os_msys_init.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\nimble\src\os_msys_init.c</FilePath>
+            </File>
+            <File>
+              <FileName>modlog.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\npl\rtthread\src\modlog.c</FilePath>
+            </File>
+            <File>
+              <FileName>nimble_port_rtthread.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\npl\rtthread\src\nimble_port_rtthread.c</FilePath>
+            </File>
+            <File>
+              <FileName>npl_os_rtthread.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\porting\npl\rtthread\src\npl_os_rtthread.c</FilePath>
+            </File>
+            <File>
+              <FileName>ble_util.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\packages\NimBLE-v1.0.0\nimble\src\ble_util.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -4023,5 +4413,14 @@
     <components/>
     <files/>
   </RTE>
+
+  <LayerInfo>
+    <Layers>
+      <Layer>
+        <LayName>project</LayName>
+        <LayPrjMark>1</LayPrjMark>
+      </Layer>
+    </Layers>
+  </LayerInfo>
 
 </Project>

@@ -128,8 +128,6 @@
 #define RT_MMCSD_STACK_SIZE 2048
 #define RT_MMCSD_THREAD_PREORITY 22
 #define RT_MMCSD_MAX_PARTITION 16
-#define RT_USING_I2C
-#define RT_USING_I2C_BITOPS
 #define RT_USING_SPI
 #define RT_USING_SFUD
 #define RT_SFUD_USING_SFDP
@@ -278,58 +276,17 @@
 /* IoT - internet of things */
 
 #define PKG_USING_WIFI_HOST_DRIVER
-
-/* WHD Configuration */
-
-#define WHD_SET_COUNTRY_FROM_HOST
-#define WHD_COUNTRY_CODE "AU"
-#define WHD_COUNTRY_CODE_REVISION 0
-#define CY_WIFI_USING_THREAD_INIT
-#define CY_WIFI_INIT_THREAD_PRIORITY 10
-#define CY_WIFI_INIT_THREAD_STACK_SIZE 2048
-
-/* WHD Thread Configuration */
-
+#define WHD_USING_CHIP_CYW43438
 #define CY_WIFI_WHD_THREAD_PRIORITY 8
 #define CY_WIFI_WHD_THREAD_STACK_SIZE 5120
-/* end of WHD Thread Configuration */
-
-/* WHD Resources Configuration */
-
-#define WHD_RESOURCES_IN_EXTERNAL_STORAGE_FAL
-#define WHD_RESOURCES_FIRMWARE_PART_NAME "whd_firmware"
-#define WHD_RESOURCES_CLM_PART_NAME "whd_clm"
-#define WHD_RESOURCES_NVRAM_PART_NAME "whd_nvram"
-#define WHD_RESOURCES_BLOCK_SIZE 1024
-/* end of WHD Resources Configuration */
-/* end of WHD Configuration */
-
-/* Hardware Configuration */
-
-#define WHD_USING_CHIP_CYW43438
-#define WHD_USING_WIFI5
-
-/* Pin Configuration */
-
 #define CYBSP_USING_PIN_NAME
-#define CYBSP_USING_OOB_INTR
 #define CYBSP_REG_ON_PIN_NAME "PM.2"
 #define CYBSP_HOST_WAKE_IRQ_PIN_NAME "PC.5"
 #define CYBSP_HOST_WAKE_IRQ_EVENT_FALL
 #define CYBSP_OOB_INTR_PRIORITY 2
-/* end of Pin Configuration */
-/* end of Hardware Configuration */
-
-/* Porting options */
-
-#define WHD_PORTING_BSP
-#define WHD_PORTING_HAL
-#define WHD_PORTING_RTOS
-#define WHD_USE_CUSTOM_MALLOC_IMPL
-/* end of Porting options */
-#define WHD_LOG_LEVEL_ERROR
+#define CY_WIFI_USING_THREAD_INIT
+#define CY_WIFI_INIT_THREAD_STACK_SIZE 2048
 #define PKG_USING_WIFI_HOST_DRIVER_LATEST_VERSION
-#define PKG_WIFI_HOST_DRIVER_VER_NUM 0x99999
 
 /* Wi-Fi */
 
@@ -362,6 +319,48 @@
 /* IoT Cloud */
 
 /* end of IoT Cloud */
+#define PKG_USING_NIMBLE
+
+/* Bluetooth Role support */
+
+#define PKG_NIMBLE_ROLE_PERIPHERAL
+#define PKG_NIMBLE_ROLE_CENTRAL
+#define PKG_NIMBLE_ROLE_BROADCASTER
+#define PKG_NIMBLE_ROLE_OBSERVER
+/* end of Bluetooth Role support */
+
+/* Host Stack Configuration */
+
+#define PKG_NIMBLE_HOST
+#define PKG_NIMBLE_HOST_THREAD_STACK_SIZE 1536
+#define PKG_NIMBLE_HOST_THREAD_PRIORITY 8
+/* end of Host Stack Configuration */
+
+/* Controller Configuration */
+
+#define PKG_NIMBLE_CTLR
+#define PKG_NIMBLE_CTLR_THREAD_STACK_SIZE 1024
+#define PKG_NIMBLE_CTLR_THREAD_PRIORITY 7
+#define PKG_NIMBLE_BSP_NRF52
+/* end of Controller Configuration */
+
+/* Bluetooth Mesh support */
+
+/* end of Bluetooth Mesh support */
+
+/* HCI Transport support */
+
+/* end of HCI Transport support */
+
+/* Device Driver support */
+
+#define NIMBLE_DEBUG_LEVEL_I
+#define NIMBLE_DEBUG_LEVEL 2
+#define PKG_NIMBLE_SAMPLE_DISABLE
+#define PKG_NIMBLE_MAX_CONNECTIONS 1
+#define PKG_NIMBLE_WHITELIST
+#define PKG_NIMBLE_MULTI_ADV_INSTANCES 0
+#define PKG_USING_NIMBLE_V100
 /* end of IoT - internet of things */
 
 /* security packages */
@@ -428,38 +427,6 @@
 /* Kendryte SDK */
 
 /* end of Kendryte SDK */
-
-/* WCH HAL & SDK Drivers */
-
-/* end of WCH HAL & SDK Drivers */
-
-/* AT32 HAL & SDK Drivers */
-
-/* end of AT32 HAL & SDK Drivers */
-
-/* HC32 DDL Drivers */
-
-/* end of HC32 DDL Drivers */
-
-/* NXP HAL & SDK Drivers */
-
-/* end of NXP HAL & SDK Drivers */
-
-/* NUVOTON Drivers */
-
-/* end of NUVOTON Drivers */
-
-/* GD32 Drivers */
-
-/* end of GD32 Drivers */
-
-/* HPMicro SDK */
-
-/* end of HPMicro SDK */
-
-/* FT32 HAL & SDK Drivers */
-
-/* end of FT32 HAL & SDK Drivers */
 /* end of HAL & SDK Drivers */
 
 /* sensors drivers */
@@ -558,9 +525,6 @@
 
 #define BSP_USING_GPIO
 #define BSP_USING_UART
-#define BSP_USING_UART1
-#define BSP_UART1_RX_BUFSIZE 256
-#define BSP_UART1_TX_BUFSIZE 256
 #define BSP_USING_UART4
 #define BSP_UART4_RX_BUFSIZE 256
 #define BSP_UART4_TX_BUFSIZE 0

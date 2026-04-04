@@ -35,9 +35,10 @@
  * OLED显示参数 (OLED_8X16字体)
  * 状态栏占用顶部8像素，剩余56像素可显示3行16像素高的文本
  */
-#define OLED_MAX_COLS       16      /* 128 / 8 = 16字符每行 */
+#define OLED_MAX_COLS       16      /* 128 / 8 = 16 ASCII字符每行 */
 #define OLED_MAX_ROWS       3       /* 状态栏占8px，剩余56px / 16 = 3行文本 */
 #define OLED_FONT_HEIGHT    16
+#define OLED_LINE_BUF_SIZE  48      /* 行缓冲区字节数: 8中文×3字节UTF-8 + 余量 */
 
 /* 接收缓冲区 */
 #define UART_RX_BUF_SIZE    256
@@ -55,8 +56,8 @@
 #define BAT_TEXT_X          48
 #define BAT_TEXT_Y          0
 
-/* 显示缓冲区: 3行，每行最多16字符 + '\0' */
-static char oled_lines[OLED_MAX_ROWS][OLED_MAX_COLS + 1];
+/* 显示缓冲区: 3行，每行最多存放 OLED_LINE_BUF_SIZE 字节 (支持UTF-8中文) */
+static char oled_lines[OLED_MAX_ROWS][OLED_LINE_BUF_SIZE + 1];
 static int oled_line_count = 0;
 
 /**
@@ -219,18 +220,125 @@ static void oled_add_line(const char *line)
     {
         for (int i = 0; i < OLED_MAX_ROWS - 1; i++)
         {
-            rt_memcpy(oled_lines[i], oled_lines[i + 1], OLED_MAX_COLS + 1);
+            rt_memcpy(oled_lines[i], oled_lines[i + 1], OLED_LINE_BUF_SIZE + 1);
         }
         oled_line_count = OLED_MAX_ROWS - 1;
     }
 
-    /* 复制新行到缓冲区末尾，截断超出OLED_MAX_COLS的部分 */
-    rt_strncpy(oled_lines[oled_line_count], line, OLED_MAX_COLS);
-    oled_lines[oled_line_count][OLED_MAX_COLS] = '\0';
+    /* 复制新行到缓冲区末尾，截断超出缓冲区的部分 */
+    rt_strncpy(oled_lines[oled_line_count], line, OLED_LINE_BUF_SIZE);
+    oled_lines[oled_line_count][OLED_LINE_BUF_SIZE] = '\0';
     oled_line_count++;
 
     /* 立即刷新OLED显示 */
     oled_display_text();
+}
+
+/**
+ * @brief   将STT识别结果显示到OLED (支持中文, 自动分行)
+ * @param   text  UTF-8编码的文本
+ *
+ * @note    中文字符占16像素宽, 每行128像素最多8个中文字符。
+ *          按字符宽度自动换行, 通过oled_add_line逐行显示并滚动。
+ *          可从任意线程安全调用。
+ */
+void oled_show_stt_result(const char *text)
+{
+    if (text == RT_NULL || text[0] == '\0')
+        return;
+
+    char line_buf[OLED_LINE_BUF_SIZE + 1];
+    int line_pos = 0;       /* 当前行已占像素宽度 */
+    int buf_idx = 0;        /* line_buf 写入位置 */
+    int i = 0;
+
+    while (text[i] != '\0')
+    {
+        uint8_t c = (uint8_t)text[i];
+        int char_bytes = 0;     /* 当前字符的 UTF-8 字节数 */
+        int char_width = 0;     /* 当前字符的像素宽度 */
+
+        if ((c & 0x80) == 0x00)
+        {
+            char_bytes = 1;
+            char_width = 8;     /* ASCII: 8 像素宽 */
+        }
+        else if ((c & 0xE0) == 0xC0)
+        {
+            char_bytes = 2;
+            char_width = 16;    /* 多字节字符: 16 像素宽 */
+        }
+        else if ((c & 0xF0) == 0xE0)
+        {
+            char_bytes = 3;
+            char_width = 16;
+        }
+        else if ((c & 0xF8) == 0xF0)
+        {
+            char_bytes = 4;
+            char_width = 16;
+        }
+        else
+        {
+            i++;
+            continue;   /* 跳过无效字节 */
+        }
+
+        /* 检查后续字节是否完整 */
+        int valid = 1;
+        for (int j = 1; j < char_bytes; j++)
+        {
+            if (text[i + j] == '\0') { valid = 0; break; }
+        }
+        if (!valid) break;
+
+        /* 换行符处理 */
+        if (char_bytes == 1 && (text[i] == '\n' || text[i] == '\r'))
+        {
+            if (buf_idx > 0)
+            {
+                line_buf[buf_idx] = '\0';
+                oled_add_line(line_buf);
+                buf_idx = 0;
+                line_pos = 0;
+            }
+            i++;
+            continue;
+        }
+
+        /* 当前行放不下这个字符, 先输出当前行 */
+        if (line_pos + char_width > 128)
+        {
+            line_buf[buf_idx] = '\0';
+            oled_add_line(line_buf);
+            buf_idx = 0;
+            line_pos = 0;
+        }
+
+        /* 缓冲区溢出保护 */
+        if (buf_idx + char_bytes >= OLED_LINE_BUF_SIZE)
+        {
+            line_buf[buf_idx] = '\0';
+            oled_add_line(line_buf);
+            buf_idx = 0;
+            line_pos = 0;
+        }
+
+        /* 将字符字节复制到行缓冲区 */
+        for (int j = 0; j < char_bytes; j++)
+        {
+            line_buf[buf_idx++] = text[i + j];
+        }
+        line_pos += char_width;
+        i += char_bytes;
+    }
+
+    /* 输出最后一行 */
+    if (buf_idx > 0)
+    {
+        line_buf[buf_idx] = '\0';
+        oled_add_line(line_buf);
+    }
 }
 
 /* 串口接收回调信号量: 串口收到数据时释放此信号量唤醒线程 */

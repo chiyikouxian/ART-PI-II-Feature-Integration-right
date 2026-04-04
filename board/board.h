@@ -83,6 +83,23 @@ extern "C"
 #define BSP_UART4_RX_PIN       "PD1"
 #endif
 
+/* UART7: CYW43438/CYWL6208 Bluetooth HCI (PM9/PM8 TX/RX, PE9/PE10 RTS/CTS)
+ * Override UART7_CONFIG here (before uart_config.h is included) to strip the
+ * tx_pin_name/rx_pin_name fields that exist in uart_config.h but are absent
+ * from struct stm32_uart_config in drv_usart_v2.h. Pin multiplexing for UART7
+ * is handled by HAL_UART_MspInit in stm32h7rsxx_hal_msp.c (CubeMX-generated).
+ */
+#ifdef BSP_USING_UART7
+#define BSP_UART7_TX_PIN       "PM9"
+#define BSP_UART7_RX_PIN       "PM8"
+#define UART7_CONFIG                                                \
+    {                                                               \
+        .name     = "uart7",                                        \
+        .Instance = UART7,                                          \
+        .irq_type = UART7_IRQn,                                     \
+    }
+#endif
+
 
 void SystemClock_Config(void);
 void SystemClock_ReConfig(uint8_t mode);
